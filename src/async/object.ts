@@ -15,7 +15,7 @@ import { Type } from '@quenk/noni/lib/data/type';
 import { fail } from '../result/failure/record';
 import { Failure, Failures } from '../result/failure';
 import { Result, succeed } from '../result';
-import { exclude } from '../record';
+import { exclude } from '../object';
 import { reduce as arrayReduce } from './array';
 import { Precondition, Preconditions } from './';
 

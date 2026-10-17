@@ -72,6 +72,11 @@ export interface PropertyTypeSchema {
     const?: Value;
 
     /**
+     * value is an alias for const.
+     */
+    value?: Value;
+
+    /**
      * default if specified is used if no value is specified for the field.
      */
     default?: Value;

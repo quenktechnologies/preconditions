@@ -160,10 +160,11 @@ type Item<T> = [Schema, Index, Target<T>];
  * defaultBuiltins available.
  */
 export const defaultBuiltins: BuiltinsAvailable = {
-    object: ['base.default', 'base.const', 'base.type'],
+    object: ['base.default', 'base.const', 'base.value', 'base.type'],
     array: [
         'base.default',
         'base.const',
+        'base.value',
         'base.type',
         'array.nonEmpty',
         'array.minItems',
@@ -173,6 +174,7 @@ export const defaultBuiltins: BuiltinsAvailable = {
         'base.default',
         'base.cast',
         'base.const',
+        'base.value',
         'base.type',
         'base.enum',
         'string.nonEmpty',
@@ -188,6 +190,7 @@ export const defaultBuiltins: BuiltinsAvailable = {
         'base.default',
         'base.cast',
         'base.const',
+        'base.value',
         'base.type',
         'base.enum',
         'number.min',
@@ -197,6 +200,7 @@ export const defaultBuiltins: BuiltinsAvailable = {
         'base.default',
         'base.cast',
         'base.const',
+        'base.value',
         'base.type',
         'base.enum'
     ]

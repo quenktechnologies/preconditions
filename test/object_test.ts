@@ -13,8 +13,8 @@ import {
     mergeRight,
     exclude,
     schemaProperties
-} from '../lib/record';
-import { isRecord } from '../lib/record';
+} from '../lib/object';
+import { isRecord } from '../lib/object';
 import { Preconditions } from '../lib';
 import { Precondition, every } from '../lib';
 import { succeed, fail } from '../lib/result';
@@ -139,7 +139,7 @@ const shouldApplyEveryCondtion = (condition: Precondition<object, object>) =>
 const shouldFailtWhenNoData = (condition: Precondition<object, object>) =>
     assert(condition({}).takeLeft().explain({})).equate(noDataErrors);
 
-describe('record', function () {
+describe('object', function () {
     describe('isRecord', function () {
         it('should work', function () {
             assert(isRecord({}).takeRight()).equate({});

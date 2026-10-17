@@ -1,4 +1,4 @@
-import * as Async from '../../src/async/record';
+import * as Async from '../../src/async/object';
 
 import { assert } from '@quenk/test/lib/assert';
 
@@ -17,8 +17,8 @@ import {
     intersect,
     map,
     schemaProperties
-} from '../../src/async/record';
-import { isRecord } from '../../src/record';
+} from '../../src/async/object';
+import { isRecord } from '../../src/object';
 import { every, async as wrap } from '../../src/async';
 import { Precondition, Preconditions } from '../../src/async';
 import { Result, succeed, fail } from '../../src/result';

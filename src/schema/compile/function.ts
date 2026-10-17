@@ -1,10 +1,10 @@
 import * as base from '../../';
-import * as object from '../../record';
+import * as object from '../../object';
 import * as array from '../../array';
 import * as string from '../../string';
 import * as number from '../../number';
 import * as async from '../../async';
-import * as asyncObject from '../../async/record';
+import * as asyncObject from '../../async/object';
 import * as asyncArray from '../../async/array';
 
 import { just, Maybe, nothing } from '@quenk/noni/lib/data/maybe';
@@ -60,6 +60,7 @@ export const defaultAvailables: PreconditionsAvailable = {
         or: base.or,
         type: base.typeOf,
         const: base.constant,
+        value: base.constant,
         equal: base.eq,
         notEqual: base.neq,
         notNull: () => base.notNull,

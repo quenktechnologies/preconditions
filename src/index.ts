@@ -42,7 +42,7 @@ export const constant =
     (_: A) =>
         succeed<A, B>(b);
 
-export { constant as const };
+export { constant as const, constant as value };
 
 /**
  * when conditionally applies one of two preconditions depending
