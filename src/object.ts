@@ -202,8 +202,6 @@ const onSuccess =
 export const merge =
     <A extends object, B extends object>(target: B): Precondition<A, A & B> =>
     (value: A) => {
-        console.error('TARGET', target);
-        console.error('VALUE ', value);
         return succeed(_merge(target, value));
     };
 /**
