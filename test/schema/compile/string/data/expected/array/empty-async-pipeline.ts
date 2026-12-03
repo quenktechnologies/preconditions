@@ -1,1 +1,1 @@
-array.map(base.identity)
+base.identity

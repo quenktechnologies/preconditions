@@ -1,1 +1,1 @@
-array.map(base.and(base.and(inc(1),identity),inc(1)))
+base.and(array.isArray,array.map(base.and(base.and(inc(1),identity),inc(1))))

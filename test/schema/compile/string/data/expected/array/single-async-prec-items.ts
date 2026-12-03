@@ -1,1 +1,1 @@
-array.map(inc(1))
+base.and(array.isArray,array.map(inc(1)))

@@ -1,12 +1,20 @@
 import * as lazy from '@quenk/noni/lib/data/lazy';
+import * as sync from '../array';
 
 import { Right, left } from '@quenk/noni/lib/data/either';
+import { Type } from '@quenk/noni/lib/data/type';
 import { pure, parallel, Future } from '@quenk/noni/lib/control/monad/future';
 
 import { Precondition } from '../async';
 import { ArrayFailure } from '../result/failure/array';
 import { Failure, Failures } from '../result/failure';
 import { Result, succeed, fail as failure } from '../result';
+
+/**
+ * isArray (async).
+ */
+export const isArray: Precondition<Type, Type[]> = (value: Type) =>
+    pure(sync.isArray(value));
 
 /**
  * filter (async).

@@ -1,1 +1,1 @@
-base.and(array.map(base.and(asyncNumberify,asyncInc(1))),base.and(asyncArrayify,asyncDedupe))
+base.and(base.and(array.isArray,array.map(base.and(asyncNumberify,asyncInc(1)))),base.and(asyncArrayify,asyncDedupe))

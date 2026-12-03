@@ -1,1 +1,1 @@
-base.and(array.map(base.identity),count)
+base.and(base.and(array.isArray,array.map(base.identity)),count)

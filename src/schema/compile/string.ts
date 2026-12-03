@@ -46,12 +46,15 @@ export class StringContext extends CompileContext<Code> {
 
         let propPrec = `object.${this.options.propMode}`;
 
-        let args = [propPrec, obj, addProps].filter(a=>a).join(',');
+        let args = [propPrec, obj, addProps].filter(a => a).join(',');
 
         return `object.schemaProperties(${args})`;
     };
 
-    items = (prec: Code) => `array.map(${prec})`;
+    items = (prec: Code, guarded = false) =>
+        guarded
+            ? `array.map(${prec})`
+            : `base.and(array.isArray,array.map(${prec}))`;
 
     get = (spec: PreconditionSpec<Code>) => {
         if (Array.isArray(spec)) {

@@ -139,9 +139,10 @@ export abstract class CompileContext<T, O extends BaseOptions = BaseOptions>
      * to each element of an array.
      *
      * Note: The resulting precondition should ensure the value passed is an
-     * array first.
+     * array first unless guarded is true, which indicates a builtin type
+     * check has already been applied.
      */
-    abstract items: (prec: T) => T;
+    abstract items: (prec: T, guarded?: boolean) => T;
 
     /**
      * get a precondition given a spec for it.
@@ -186,7 +187,10 @@ export abstract class CompileContext<T, O extends BaseOptions = BaseOptions>
      */
     visitArray = (node: ArrayNode<T>) => {
         let [, [builtins, items, precs = []]] = node;
-        let result = items ? this.items(items) : this.identity;
+        let guarded = !empty(builtins);
+        let unchecked = items === this.identity && !guarded && empty(precs);
+        let result =
+            items && !unchecked ? this.items(items, guarded) : this.identity;
 
         if (!empty(builtins)) result = this.and(this.every(builtins), result);
 
