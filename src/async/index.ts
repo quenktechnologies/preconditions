@@ -216,3 +216,8 @@ export const tee =
 
             return succeed<A, B[]>(finalResults);
         });
+
+// Namespaced access to the type specific async modules,
+// e.g. require('@quenk/preconditions/lib/async').object.restrict.
+export * as array from './array';
+export * as object from './object';
