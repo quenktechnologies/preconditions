@@ -1,1 +1,1 @@
-object.schemaProperties(object.restrict, {n : base.and(base.and(inc(1),identity),inc(1))}, )
+object.schemaProperties(object.restrict,{n : base.and(base.and(inc(1),identity),inc(1))})

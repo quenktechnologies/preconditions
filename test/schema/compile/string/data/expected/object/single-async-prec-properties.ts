@@ -1,1 +1,1 @@
-object.schemaProperties(object.restrict, {n : inc(1)}, )
+object.schemaProperties(object.restrict,{n : inc(1)})

@@ -55,7 +55,7 @@ export class StringContext extends CompileContext<Code> {
 
     get = (spec: PreconditionSpec<Code>) => {
         if (Array.isArray(spec)) {
-            let [path, args] = spec;
+            let [path, args = []] = spec;
             return just(
                 empty(args)
                     ? path

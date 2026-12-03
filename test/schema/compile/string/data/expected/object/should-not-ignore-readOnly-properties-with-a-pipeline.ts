@@ -1,0 +1,1 @@
+base.and(base.type("object"),object.schemaProperties(object.restrict,{active : base.type("boolean"),name : base.type("string"),id : test}))

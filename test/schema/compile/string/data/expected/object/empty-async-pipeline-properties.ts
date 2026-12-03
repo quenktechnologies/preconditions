@@ -1,1 +1,1 @@
-object.schemaProperties(object.restrict, {n : base.identity}, )
+object.schemaProperties(object.restrict,{n : base.identity})
