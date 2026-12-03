@@ -287,7 +287,7 @@ export const match =
 export const caseOf =
     <A, B>(t: Type, p: Precondition<A, B>): Precondition<A, B> =>
     (value: A) =>
-        test(value, t) ? p(value) : fail<A, B>('caseOf', value, { type: t });
+        test(t, value) ? p(value) : fail<A, B>('caseOf', value, { type: t });
 
 /**
  * log the value to the console.

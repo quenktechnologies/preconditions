@@ -139,7 +139,7 @@ const isNon = <A>(value: A): boolean =>
 export const caseOf =
     <A, B>(t: Type, p: AsyncPrecondition<A, B>): AsyncPrecondition<A, B> =>
     (value: A) =>
-        test(value, t)
+        test(t, value)
             ? p(value)
             : pure(fail<A, B>('caseOf', value, { type: t }));
 
