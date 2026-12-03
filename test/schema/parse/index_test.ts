@@ -3,6 +3,7 @@ import * as array from './data/array';
 import * as string from './data/string';
 import * as boolean from './data/boolean';
 import * as number from './data/number';
+import * as sum from './data/sum';
 
 import { just } from '@quenk/noni/lib/data/maybe';
 import { Value } from '@quenk/noni/lib/data/jsonx';
@@ -18,7 +19,8 @@ const tests = {
     array: array.tests,
     string: string.tests,
     boolean: boolean.tests,
-    number: number.tests
+    number: number.tests,
+    sum: sum.tests
 };
 
 const context = {

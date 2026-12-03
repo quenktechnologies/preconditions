@@ -1,0 +1,1 @@
+base.and(base.type("array"),array.map(base.or(base.type("string"),base.type("number"))))

@@ -1,4 +1,8 @@
 import { asyncPreconditionsRaw } from '../../../../data/preconditions';
+import { fail } from '../../../../../lib/result';
+import { lift } from '../../../../../lib/async';
+
+const reject = lift((val: unknown) => fail('reject', val));
 
 export const tests = {
     object: [
@@ -417,6 +421,32 @@ export const tests = {
                 asyncPreconditions: [asyncPreconditionsRaw.inc(1)]
             },
             cases: [{ value: 11, ok: 12 }]
+        }
+    ],
+
+    sum: [
+        {
+            name: 'should use the first member that succeeds (inline)',
+            schema: {
+                type: 'sum',
+                anyOf: [
+                    { type: 'number', asyncPreconditions: [reject] },
+                    { type: 'number', asyncPreconditions: [['inc', [1]]] },
+                    { type: 'number', asyncPreconditions: [['inc', [2]]] }
+                ]
+            },
+            cases: [{ value: 1, ok: 2 }]
+        },
+        {
+            name: 'should fail if all members fail (inline)',
+            schema: {
+                type: 'sum',
+                anyOf: [
+                    { type: 'number', asyncPreconditions: [reject] },
+                    { type: 'number', asyncPreconditions: [reject] }
+                ]
+            },
+            cases: [{ value: 1, notOk: { left: 'reject', right: 'reject' } }]
         }
     ]
 };

@@ -3,6 +3,7 @@ import * as array from '../../parse/data/array';
 import * as string from '../../parse/data/string';
 import * as boolean from '../../parse/data/boolean';
 import * as number from '../../parse/data/number';
+import * as sum from '../../parse/data/sum';
 
 import { compile } from '../../../../lib/schema/compile/string';
 import { tests as asyncSchema } from '../function/data/async';
@@ -15,7 +16,8 @@ const tests = {
     array: array.tests,
     string: string.tests,
     boolean: boolean.tests,
-    number: number.tests
+    number: number.tests,
+    sum: sum.tests
 };
 
 const replacements = {

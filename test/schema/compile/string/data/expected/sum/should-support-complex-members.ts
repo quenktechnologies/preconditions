@@ -1,0 +1,1 @@
+base.or(base.or(base.and(base.type("object"),object.schemaProperties(object.restrict,{name : base.type("string")})),base.and(base.type("array"),array.map(base.type("number")))),base.or(base.type("string"),base.type("boolean")))

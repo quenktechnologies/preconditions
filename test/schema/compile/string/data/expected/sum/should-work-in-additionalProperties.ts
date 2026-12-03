@@ -1,0 +1,1 @@
+base.and(base.type("object"),object.schemaProperties(object.restrict,{},base.or(base.type("string"),base.type("number"))))

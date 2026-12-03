@@ -1,0 +1,1 @@
+["sum",[[],[["string",[["base.type",["string"]],["string.minLength",[1]],["string.trim",[]]],false],["number",[["base.type",["number"]],["number.min",[0]]],false],["boolean",[["base.type",["boolean"]]],false]],[]],false]

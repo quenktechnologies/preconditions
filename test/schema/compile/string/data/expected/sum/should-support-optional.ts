@@ -1,0 +1,1 @@
+base.optional(base.or(base.type("string"),base.type("number")))

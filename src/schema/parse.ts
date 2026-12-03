@@ -8,7 +8,8 @@ import {
     JSONPrecondition,
     ObjectTypeSchema,
     PreconditionSpec,
-    Schema
+    Schema,
+    SumTypeSchema
 } from './';
 import { Maybe } from '@quenk/noni/lib/data/maybe';
 import { isObject, Type } from '@quenk/noni/lib/data/type';
@@ -22,7 +23,7 @@ export const DEFAULT_PIPELINE_KEY = 'preconditions';
  * These types are meant to server as an intermediate representation before
  * producing the final output.
  */
-export type Node<T> = ObjectNode<T> | ArrayNode<T> | PrimNode<T>;
+export type Node<T> = ObjectNode<T> | ArrayNode<T> | SumNode<T> | PrimNode<T>;
 
 /**
  * ObjectNode holds information about an object precondition.
@@ -58,6 +59,20 @@ export type ArrayNode<T> = ['array', ArrayArgs<T>, Optional];
  * 2 : Custom specified preconditions.
  */
 export type ArrayArgs<T> = [T[], T, T[]?];
+
+/**
+ * SumNode holds information about a sum precondition.
+ */
+export type SumNode<T> = ['sum', SumArgs<T>, Optional];
+
+/**
+ * SumArgs:
+ *
+ * 0: Any parsed builtin preconditions.
+ * 1: Preconditions parsed from the `anyOf` key, in order.
+ * 2: Custom specified preconditions.
+ */
+export type SumArgs<T> = [T[], T[], T[]?];
 
 /**
  * PrimNode holds information about preconditions for primitive values.
@@ -144,6 +159,11 @@ export interface BuiltinsAvailable {
      * number schema builtins.
      */
     number: Path[];
+
+    /**
+     * sum schema builtins.
+     */
+    sum: Path[];
 }
 
 type Index = string | number;
@@ -203,7 +223,8 @@ export const defaultBuiltins: BuiltinsAvailable = {
         'base.value',
         'base.type',
         'base.enum'
-    ]
+    ],
+    sum: ['base.default', 'base.const', 'base.value']
 };
 
 const booleanExtractors = ['trim', 'lowerCase', 'upperCase', 'cast'];
@@ -322,6 +343,21 @@ export const parse = <T>(ctx: ParseContext<T>, schema: Schema): Except<T> => {
                         newStack,
                         [array, currentPath, currentTarget]
                     ]);
+                } else if (currentSchema.type === 'sum') {
+                    let schema = <SumTypeSchema>currentSchema;
+                    let sum: SumNode<T> = [
+                        'sum',
+                        [builtinPrecs, [], precs],
+                        Boolean(schema.optional)
+                    ];
+
+                    // Each member writes to its own index so the order of
+                    // anyOf is preserved regardless of processing order.
+                    let newStack: Item<T>[] = (schema.anyOf || []).map(
+                        (member, idx) => [member, idx, sum[1][1]]
+                    );
+
+                    pending.push([newStack, [sum, currentPath, currentTarget]]);
                 }
 
                 continue PENDING;
@@ -330,6 +366,11 @@ export const parse = <T>(ctx: ParseContext<T>, schema: Schema): Except<T> => {
 
         if (owner) {
             let [val, loc, target] = owner;
+
+            // Members skipped (readOnly) leave holes in the anyOf results.
+            if (val[0] === 'sum')
+                val[1][1] = val[1][1].filter(member => member !== undefined);
+
             (<T[]>target)[<number>loc] = ctx.visit(val);
         }
     }
@@ -378,6 +419,6 @@ const toPrecondition = <T>(
     return right(result);
 };
 
-const complex = ['object', 'array'];
+const complex = ['object', 'array', 'sum'];
 
 const isComplex = (schema: Schema) => complex.includes(schema.type);

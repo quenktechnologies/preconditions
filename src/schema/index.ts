@@ -10,6 +10,7 @@ export const TYPE_ARRAY = 'array';
 export const TYPE_STRING = 'string';
 export const TYPE_NUMBER = 'number';
 export const TYPE_BOOLEAN = 'boolean';
+export const TYPE_SUM = 'sum';
 
 /**
  * Path to a precondition within a context.
@@ -40,7 +41,8 @@ export type Schema =
     | ArrayTypeSchema
     | StringTypeSchema
     | NumberTypeSchema
-    | BooleanTypeSchema;
+    | BooleanTypeSchema
+    | SumTypeSchema;
 
 /**
  * SchemaType is one of the TYPE_* constants.
@@ -230,4 +232,24 @@ export interface NumberTypeSchema extends PropertyTypeSchema {
      * enum if specified, restricts the valid values to the specified list.
      */
     enum?: number[];
+}
+
+/**
+ * SumTypeSchema represents a value that may satisfy any one of a list of
+ * schemas.
+ *
+ * The schemas in `anyOf` are tried in order and the output of the first one
+ * to succeed is used. If none succeed, the failure of each is reported.
+ * Because of this, schemas that accept most input (for example those that
+ * specify `cast` or `default`) should appear last.
+ *
+ * Set `optional` on the sum schema itself rather than its members. An optional
+ * member succeeds when no value is specified, which makes the whole sum
+ * optional.
+ */
+export interface SumTypeSchema extends PropertyTypeSchema {
+    /**
+     * anyOf lists the schemas a value may satisfy.
+     */
+    anyOf: Schema[];
 }

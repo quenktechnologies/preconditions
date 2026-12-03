@@ -1,0 +1,1 @@
+base.or(base.or(base.and(base.and(base.type("string"),string.minLength(1)),string.trim),base.and(base.type("number"),number.min(0))),base.type("boolean"))

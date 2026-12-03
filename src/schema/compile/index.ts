@@ -8,6 +8,7 @@ import {
     PrimNode,
     ArrayNode,
     ObjectNode,
+    SumNode,
     BuiltinsAvailable,
     ParseContext
 } from '../parse';
@@ -22,7 +23,7 @@ import { JSONPrecondition, PreconditionSpec, Schema } from '..';
  */
 export type Builtins =
     | boolean
-    | { [K in keyof BuiltinsAvailable]: boolean }
+    | { [K in keyof BuiltinsAvailable]?: boolean }
     | Partial<BuiltinsAvailable>;
 
 /**
@@ -56,7 +57,8 @@ const allDisabled = {
     array: [],
     string: [],
     boolean: [],
-    number: []
+    number: [],
+    sum: []
 };
 
 /**
@@ -194,6 +196,26 @@ export abstract class CompileContext<T, O extends BaseOptions = BaseOptions>
     };
 
     /**
+     * visitSum turns a sum node into a single precondition.
+     *
+     * The member preconditions are joined via or() in the order they were
+     * specified.
+     */
+    visitSum = (node: SumNode<T>) => {
+        let [, [builtins, members, precs = []]] = node;
+
+        let result = empty(members)
+            ? this.identity
+            : members.reduce((left, right) => this.or(left, right));
+
+        if (!empty(builtins)) result = this.and(this.every(builtins), result);
+
+        if (!empty(precs)) result = this.and(result, this.every(precs));
+
+        return result;
+    };
+
+    /**
      * visitPrim turns a primitive node into a single precondition.
      */
     visitPrim = ([, precs]: PrimNode<T>) =>
@@ -204,6 +226,7 @@ export abstract class CompileContext<T, O extends BaseOptions = BaseOptions>
         let result;
         if (type === 'object') result = this.visitObject(<ObjectNode<T>>node);
         else if (type === 'array') result = this.visitArray(<ArrayNode<T>>node);
+        else if (type === 'sum') result = this.visitSum(<SumNode<T>>node);
         else result = this.visitPrim(<PrimNode<T>>node);
 
         return node[2] === true ? this.optional(result) : result;
